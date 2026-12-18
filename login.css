@@ -1,0 +1,245 @@
+:root {
+  color-scheme: dark;
+  --bg: #050914;
+  --panel: #0b1425;
+  --line: #1b3150;
+  --blue: #168cff;
+  --cyan: #36c9ff;
+  --text: #f4f8ff;
+  --muted: #94a7c0;
+  --warning-bg: #34250a;
+  --warning-line: #7c5b18;
+  --warning-text: #ffe0a0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 50% 35%, #07509a35, transparent 43%),
+    var(--bg);
+  color: var(--text);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:focus-visible,
+input:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+.login-page {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 38px 20px 24px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 25px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+}
+
+.brand b {
+  display: block;
+  margin-top: 3px;
+  color: var(--cyan);
+  font-size: 10px;
+}
+
+.brand-mark {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid var(--blue);
+  border-radius: 13px;
+  color: var(--cyan);
+  box-shadow: 0 0 22px #168cff30;
+}
+
+.login-card {
+  width: min(100%, 440px);
+  padding: clamp(24px, 6vw, 38px);
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  background: linear-gradient(145deg, #0e1a2c, #08111f 72%);
+  box-shadow: 0 22px 75px #0008;
+}
+
+.eyebrow {
+  margin: 0 0 9px;
+  color: var(--cyan);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(30px, 7vw, 38px);
+  letter-spacing: -1.5px;
+  line-height: 1.2;
+}
+
+h1 span {
+  color: var(--cyan);
+}
+
+.intro {
+  margin: 10px 0 22px;
+  color: var(--muted);
+}
+
+.security-note {
+  margin-bottom: 23px;
+  padding: 12px 14px;
+  border: 1px solid var(--warning-line);
+  border-radius: 9px;
+  background: var(--warning-bg);
+  color: var(--warning-text);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+form {
+  display: grid;
+  gap: 9px;
+}
+
+label {
+  margin-top: 5px;
+  color: #dbe8f8;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+input {
+  width: 100%;
+  min-height: 46px;
+  padding: 11px 13px;
+  border: 1px solid #294263;
+  border-radius: 8px;
+  background: #060d19;
+  color: var(--text);
+  font: inherit;
+}
+
+input:focus {
+  border-color: var(--cyan);
+}
+
+button {
+  display: flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 12px;
+  padding: 11px 15px;
+  border: 1px solid #45baff;
+  border-radius: 9px;
+  background: linear-gradient(110deg, #0876f9, #13a8ff);
+  color: #fff;
+  font: inherit;
+  font-weight: 750;
+  cursor: pointer;
+  box-shadow: 0 8px 28px #0876f933;
+  transition: filter 160ms ease, transform 160ms ease;
+}
+
+button:hover:not(:disabled) {
+  filter: brightness(1.12);
+  transform: translateY(-1px);
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.72;
+}
+
+.login-message {
+  min-height: 40px;
+  margin: 5px 0 0;
+  color: #f0c978;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.login-message[data-state="error"] {
+  color: #ff9d9d;
+}
+
+.login-message[data-state="success"] {
+  color: #70e4b9;
+}
+
+.back-link {
+  display: inline-block;
+  margin-top: 15px;
+  color: #a9c5e4;
+  font-size: 12px;
+}
+
+.back-link:hover {
+  color: var(--cyan);
+}
+
+.page-footnote {
+  margin: 22px 0 0;
+  color: #7188a5;
+  font-size: 10px;
+  text-align: center;
+}
+
+.page-footnote span {
+  padding: 0 5px;
+  color: var(--cyan);
+}
+
+@media (max-width: 480px) {
+  .login-page {
+    justify-content: flex-start;
+    padding: 34px 16px 20px;
+  }
+
+  .brand {
+    margin-bottom: 22px;
+  }
+
+  .login-card {
+    padding: 24px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
